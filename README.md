@@ -11,7 +11,7 @@ Key Highlights:👇🏼
 * [Business Analysis, Process and Revenue Modeling](#-business-analysis-process-and-revenue-modeling)
 * [Data Analysis, Reporting and BI](#-data-analysis-reporting-and-bi)
 * [Data Quality and Hygiene](#-data-quality-and-hygiene) 
-* [GTM Engineering](#-ai-and-agentic-gtm-solutions)
+* [GTM Engineering](#-gtm-engineering)
 
 Thank you for reading! I hope these examples demonstrate the value I can bring on your team.
 
