@@ -6,7 +6,6 @@ If there is new MQL validated by SDR send it a LinkedIn connection request on be
 - CRM does not support web-hooks on the given plan - implemented event polling at the orchestration level.  
 - Leads become MQL automatically and need a human review to validate their sales status - implement operational DB and waiting period.
 
-### Rep and deal source performance
 
 #### W1 - Poll MQL event from HS and save in ODB
 <img src="https://github.com/outovhush/revops-portfolio/blob/main//linkedin-invite-on-auto/1-HubSpot_poll-ODB_save.jpg" width=67% height=67%>
