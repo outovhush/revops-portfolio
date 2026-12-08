@@ -116,4 +116,11 @@ __Skills:__ LLM's, Agentic solutions, API's, Python
 
 __[Agent implementation write-up](https://github.com/outovhush/revops-portfolio/blob/main/trigger_based_prospecting_agent/README.md)__
 
+### New MQL in CRM -> LinkedIn invite on auto
+     
+__Objective:__ Automated workflow that sends LinkedIn connection requests from stakeholders’ accounts to new leads who enter the MQL stage in the CRM and remain “In Progress” after SDR review.
+
+__Skills&Tools:__ HubSpot, Make, Clay, PhantomBuster
+
+__[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/main/linkedin-invite-on-auto/README.md)__
 
