@@ -11,7 +11,7 @@ Key Highlights:👇🏼
 * [Business Analysis, Process and Revenue Modeling](#-business-analysis-process-and-revenue-modeling)
 * [Data Analysis, Reporting and BI](#-data-analysis-reporting-and-bi)
 * [Data Quality and Hygiene](#-data-quality-and-hygiene) 
-* [AI and Agentic GTM Solutions](#-ai-and-agentic-gtm-solutions)
+* [GTM Engineering](#-ai-and-agentic-gtm-solutions)
 
 Thank you for reading! I hope these examples demonstrate the value I can bring on your team.
 
@@ -106,7 +106,7 @@ __Skills:__ Data Analysis and Cleaning, Data Visualization, Python/Pandas, Matpl
 __[Deal Linking Visually Explored](https://github.com/outovhush/revops-portfolio/blob/main/crm_oject_linking_errors/README.md)__
 
 &nbsp;
-## 👉 AI and Agentic GTM Solutions
+## 👉 GTM Engineering
 
 ### Trigger-Based AI Prospecting Agent
      
