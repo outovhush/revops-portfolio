@@ -1,10 +1,10 @@
-# Showing examples of my work in Revenue Operations
+# My works in GTM & Revenue Operations
 
 Hey there! I'm Andrew👋
 
-Revenue Operations sits at the critical intersection of commercial strategy, business analysis, data, and technical expertise. It goes beyond managing SalesForce or HubSpot instance; it demands more holistic approach to driving measurable growth through process efficiency, solid infrastructure and cross-functional project and stakeholder management.
+RevOps & GTM Engineering sit at the critical intersection of commercial strategy, business analysis, data, and technical engineering expertise. It goes beyond managing SF or HubSpot instance; it is about more holistic approach to driving measurable growth through process efficiency, solid infrastructure, workflow automation and cross-functional project management.
 
-This portfolio shows my ability to drive real impact at every stage of the revenue process. It features specific tasks and projects across the full range of Revenue and Sales Operations that contributed to the broader business Objectives and strategic initiatives.
+This portfolio shows my ability to drive real impact addressing multiple aspects of the revenue process. It features specific tasks and projects across the range of GTM Engineering and Revenue Operations that contributed to the broader business objectives and initiatives.
 
 Key Highlights:👇🏼
 
