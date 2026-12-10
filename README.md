@@ -127,9 +127,9 @@ __[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/ma
 
 ### Account routing to SDR team
      
-__Objective:__ Automated multi-parametric account->SDR routing workflow for outreach account assignment.
+__Objective:__ Multi-parametric account->SDR routing workflow for priority-based outreach account assignment.
 
 __Skills&Tools:__ Python, Codex
 
-__[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/main/account-sdr-routing/README.md)__
+__[Implementaion write-up](https://github.com/outovhush/revops-portfolio/blob/main/account-sdr-routing/README.md)__
 
