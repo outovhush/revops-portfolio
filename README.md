@@ -53,9 +53,9 @@ __Skills:__ Sales KPI's, Descriptive statistics, Data visualization, Analytical 
 
 __[Click here for the Report](AE_adhoc_data_analysis_GR/README.md)__
 
-### Lead channel performance
+### Process Improvement based on performance insights
 
-__Objective:__  Analyze customer acquisition channels to understand its performance in terms of customer account sizes, effectiveness of value capturing, deal cycles, and revenue conversion (win rates).
+__Objective:__  Clarify the performance of the acquisition channels in terms of account size,  value capturing, deal cycles, and revenue conversions. Deliver data-based recommendations for the process improvement.
 
 __Skills:__ Data Analysis and Visualization, Statistics, Python/Pandas, Seaborn
 
