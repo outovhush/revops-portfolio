@@ -124,3 +124,12 @@ __Skills&Tools:__ HubSpot, Make, Clay, PhantomBuster
 
 __[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/main/linkedin-invite-on-auto/README.md)__
 
+
+### Account routing to SDR team
+     
+__Objective:__ Automated multi-parametric account->SDR routing workflow for outreach account assignment.
+
+__Skills&Tools:__ Python, Codex
+
+__[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/main/account-sdr-routing/README.md)__
+
