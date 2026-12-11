@@ -108,6 +108,15 @@ __[Deal Linking Visually Explored](https://github.com/outovhush/revops-portfolio
 &nbsp;
 ## 👉 GTM Engineering
 
+### Account routing
+     
+__Objective:__ Weekly global distribution of the prioritized accounts to SDRs based on their region, capacity, seniority and timezone.
+
+__Skills&Tools:__ Python, Codex
+
+__[Implementaion write-up](https://github.com/outovhush/revops-portfolio/blob/main/account-sdr-routing/README.md)__
+
+
 ### Trigger-Based AI Prospecting Agent
      
 __Objective:__ Shift from a volume-based outreach model to a highly targeted, intent-driven outbound sales motion that sharply raises the quality replies and allows sales representatives to focus on high-value human interactions.
@@ -125,11 +134,12 @@ __Skills&Tools:__ HubSpot, Make, Clay, PhantomBuster
 __[Workflow implementaion](https://github.com/outovhush/revops-portfolio/blob/main/linkedin-invite-on-auto/README.md)__
 
 
-### Account routing to SDR team
+### Signal-based account prioritization 
      
-__Objective:__ Multi-parametric account->SDR routing workflow for priority-based outreach account assignment.
+__Objective:__ Solving key cold outbound challenges by prioritizing accounts based on the buying intent signals and enabling context-driven messaging to improve outreach efficiency.
 
 __Skills&Tools:__ Python, Codex
 
-__[Implementaion write-up](https://github.com/outovhush/revops-portfolio/blob/main/account-sdr-routing/README.md)__
+__[Implementaion write-up](https://github.com/outovhush/revops-portfolio/blob/main/account-signals-pioritization/README.md)__
+
 
