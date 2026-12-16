@@ -1,41 +1,30 @@
-# Account-to-SDR Routing for a Weekly Outbound Queue
-
-## Executive Summary
-
-An outbound team needs to turn a prioritized account list into a workable SDR queue. Regional coverage, weekly capacity, experience, language, and time-zone fit all affect who can take an account. A simple round-robin assignment would miss those constraints and leave no reasoning for the result.
-
-This workflow demonstrates how a GTM routing policy can become an auditable operational process: capacity is enforced, assignment priorities are explicit, and exceptions remain visible for review. The counts below show sample Week A routing output; they do not measure downstream sales performance. 
+# Prioritized Account Routing for a Weekly Outbound Queue
 
 ## Objective
 
-Assign the highest-value eligible accounts to SDRs without exceeding their weekly capacity, while making exclusions, unassigned accounts, and potential time-zone or language mismatches visible.
+Assign the highest-value eligible accounts to SDRs based on the service region without exceeding their weekly capacity, while making the decisions, exclusions, and potential mismatches visible.
+
+## Executive Summary
+
+A global outbound team needs to turn a prioritized CRM account list into a workable SDR queue. The distribution has to assign the eligible highest potential value accounts to SDRs observing their regional coverage and weekly capacity. Time-zone affinity and SDR experience are additional variables that affect who takes an account. Operational workflow documents every routing decision and can issue warnings to make the distribution fully auditable. A simple round-robin assignment would miss all those constraints and leave no reasoning for the result.  
+
 
 ## Routing Design
 
-1. Exclude accounts outside the three eligible CRM stages: `Contacted`, `Closed lost`, and `Never contacted`.
-2. Keep accounts with a missing region or no regional SDR unassigned with a specific reason.
-3. Allocate regional slots to higher-value accounts first. Where a region has SDRs at different experience levels, prioritize seniority; where experience is equal, use time-zone proximity.
-4. After regional assignments, allow overflow to another region only when the SDR has capacity, speaks the account's language, and is within one hour of the account's UTC offset.
-5. Record a separate warning if an assigned SDR is more than X UTC hours away or does not speak the account's country language.
+The routing logics is recorded as separate the rule tree that defines the full decision order and tie handling. The basic rules are the following:
 
-The routing rule tree defines the full decision order and tie handling.
+- Route only `Contacted`, `Closed lost`, and `Never contacted` accounts. Missing or unserved regions receive explicit unassigned decisions; unserved regions do not enter overflow.
+- Fill regional slots by account valuation, subject to each SDR's Weekly capacity across all assignments.
+- With multiple SDRs in a region, use the smallest absolute UTC offset difference, then seniority on distance ties. Randomize remaining ties.
+- Consider cross-region overflow only after regional allocation. Require an open slot and an offset difference of at most one hour; rank by valuation, then proximity.
+- Check language only after assignment. Warn on an unsupported language or an offset gap greater than one hour, including the timezone difference.
 
-## Week A Results
+The current assignment logic prioritizes time zone alignment over SDR seniority when assigning high-value accounts in regions with multiple time zones and SDRs, such as North America. This approach supports better SDR enablement, and leadership can easily adjust it by updating the rule tree document.
 
-The supplied run contains **500 accounts** and **4 SDRs** with **80 total Week A slots**. All 80 slots were filled without exceeding an SDR's capacity.
+## Implementation notes
 
-| Outcome | Accounts |
-| --- | ---: |
-| Assigned to a regional SDR | 80 |
-| Excluded by CRM stage | 75 |
-| No SDR in the account's region | 43 |
-| No suitable slot after routing | 302 |
-| **Total** | **500** |
+The workflow is implemented as prototype Python script that reads an enriched account file and an SDR roster, validates required fields and performs account routing. A separate rule tree documents the routing logic, and unit tests cover regional priority, overflow eligibility, tie handling, routing decisions, and post-routing warnings. The routing is fully auditable and deterministic except where the equal-priority ties are randomized.
 
-Of the 80 assignments, 35 used the seniority rule and 45 used the single-SDR regional rule. This run made no cross-region overflow assignments. **31 assigned accounts** received a review warning: 13 for time-zone mismatch, 17 for language mismatch, and 1 for both.
-
-## Implementation and Output
-
-The Python routing script reads an enriched account CSV and an SDR roster, validates required fields and capacity values, then writes `accounts_routed_week_A.csv`. It preserves the account input columns and adds `assigned_sdr_id`, `routing_decision`, a UTC decision timestamp, and `routing_warning`. Unassigned accounts retain an empty SDR ID and an explicit decision reason.
-
-The accompanying rule tree documents the business logic, and unit tests cover regional priority, overflow eligibility, tie handling, terminal decisions, and post-routing warnings. Equal-priority ties are randomized, so rerunning the script can change which equally ranked account or SDR receives a slot.
+## Next steps
+1. Define routing metrics and run automated testing covering various edge-cases
+2. Code review
