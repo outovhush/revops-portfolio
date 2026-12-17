@@ -2,7 +2,7 @@
 
 ## Objective
 
-Assign the highest-value eligible accounts to SDRs based on the service region without exceeding their weekly capacity, while making the decisions, exclusions, and potential mismatches visible.
+Assign the highest-priority eligible accounts to SDRs based on the service region without exceeding their weekly capacity, while making the decisions, exclusions, and potential mismatches visible.
 
 ## Executive Summary
 
@@ -11,7 +11,7 @@ A global outbound team needs to turn a prioritized CRM account list into a worka
 
 ## Routing Design
 
-The routing logics is recorded as separate the rule tree that defines the full decision order and tie handling. The basic rules are the following:
+The routing logics is recorded as separate decision tree document that defines the decision order and tie handling. The basic rules are the following:
 
 - Route only `Contacted`, `Closed lost`, and `Never contacted` accounts. Missing or unserved regions receive explicit unassigned decisions; unserved regions do not enter overflow.
 - Fill regional slots by account valuation, subject to each SDR's Weekly capacity across all assignments.
@@ -19,12 +19,8 @@ The routing logics is recorded as separate the rule tree that defines the full d
 - Consider cross-region overflow only after regional allocation. Require an open slot and an offset difference of at most one hour; rank by valuation, then proximity.
 - Check language only after assignment. Warn on an unsupported language or an offset gap greater than one hour, including the timezone difference.
 
-The current assignment logic prioritizes time zone alignment over SDR seniority when assigning high-value accounts in regions with multiple time zones and SDRs, such as North America. This approach supports better SDR enablement, and leadership can easily adjust it by updating the rule tree document.
+The current assignment logic prioritizes time-zone alignment over SDR seniority when assigning high-value accounts in regions with multiple time zones and SDRs, such as North America. This approach can support better SDR enablement, however leadership can adjust it by updating the decision tree document.
 
-## Implementation notes
+## Implementation note
 
-The workflow is implemented as prototype Python script that reads an enriched account file and an SDR roster, validates required fields and performs account routing. A separate rule tree documents the routing logic, and unit tests cover regional priority, overflow eligibility, tie handling, routing decisions, and post-routing warnings. The routing is fully auditable and deterministic except where the equal-priority ties are randomized.
-
-## Next steps
-1. Define routing metrics and run automated testing covering various edge-cases
-2. Code review
+The workflow runs as a Python script that reads account and SDR data, validates inputs, and assigns accounts. The routing decision tree is documented separately, while Codex translates the rules into the code, and runs unit and metrics-based tests. This approach enables quick updates to routing logic with the corresponding testing. The code remains the single source of truth, and routing is fully auditable and deterministic, except for randomized ties between equal-priority candidates.
